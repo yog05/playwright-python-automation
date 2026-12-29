@@ -1,0 +1,26 @@
+#Python cache files
+__pycache__/
+*.py[cod]
+#virtual environment
+.venv/
+venv/
+env/
+#pytest generated files
+.pytest_cache/
+.pytest_cache
+#playwright generated artifacts
+artifacts/screenshots/*
+artifacts/traces/*
+test-results/
+playwright-report/
+#downloaded files
+downloads/
+#environment variables and secrets
+.env
+.env*
+!.env.example
+#pycharm
+.idea/
+#operating system files
+.DS_store
+Thumbs.db

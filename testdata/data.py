@@ -1,0 +1,1 @@
+INVALID = [('yogeshshrivastava05@gmail.com','nm@12131415')]
