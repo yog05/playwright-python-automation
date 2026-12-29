@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 #Project artifacts directories
 BASE_DIR = Path(__file__).resolve().parent
 ARTIFACTS_DIR = BASE_DIR / 'artifacts'
-SCREENSHOT_DIR = ARTIFACTS_DIR/'screen shots'
+SCREENSHOT_DIR = ARTIFACTS_DIR/'screenshots'
 TRACE_DIR = ARTIFACTS_DIR/'traces'
 SCREENSHOT_DIR.mkdir(parents = True,exist_ok = True)
 TRACE_DIR.mkdir(parents = True,exist_ok = True)
@@ -37,7 +37,7 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
     setattr(item, f'rep_{report.when}',report)
-#page fixture with tracing
+#page fixture with screenshot and tracing
 @pytest.fixture(scope='function')
 def page(browser,request):
     context = browser.new_context()
@@ -48,9 +48,14 @@ def page(browser,request):
     #check whether test failed
     report = getattr(request.node,'rep_call',None)
     if report and report.failed:
-        #sanitize testname to avoid unwanted folders
+        #sanitize test name to avoid unwanted folders
      filename = re.sub(r'[^ A-Za-z0-9_-]+','_',request.node.nodeid)
+        #screenshot path
+     screenshot_path = SCREENSHOT_DIR /f'{filename}.png'
      trace_path = TRACE_DIR / f'{filename}.zip'
+    #save screenshot
+     page.screenshot(path=str(screenshot_path),full_page=False)
+     print(f'\n screenshot saved:{screenshot_path}')
      context.tracing.stop(path=str(trace_path))
      print(f'\n Trace saved : {trace_path}')
     else:
